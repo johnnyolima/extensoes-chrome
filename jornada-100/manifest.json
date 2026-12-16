@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Jornada 100% — ifPonto",
+  "version": "1.0.2",
+  "description": "Mostra a previsão de completar sua carga diária no dashboard ifPonto da Temon.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://stou.ifractal.com.br/temonservico/*"
+      ],
+      "js": [
+        "calculo.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

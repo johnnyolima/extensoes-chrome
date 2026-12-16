@@ -1,0 +1,54 @@
+JORNADA 100% — IFPONTO | versão 1.0.2
+
+INSTALAÇÃO NO CHROME DO COMPUTADOR
+1. Extraia o ZIP em uma pasta permanente.
+2. Digite chrome://extensions na barra de endereços.
+3. Ative “Modo do desenvolvedor”.
+4. Clique em “Carregar sem compactação”.
+5. Selecione a pasta jornada-100 que contém manifest.json.
+6. Recarregue o ifPonto e abra o dashboard com “Ponto do dia”.
+7. Confira a carga em “Ajustar carga diária”. O padrão é 08:48.
+
+COMO FUNCIONA
+Adiciona o cartão no painel Comunicação do dashboard do colaborador. Soma os pares de entrada e saída
+reais. Se houver uma entrada aberta, calcula a conclusão supondo trabalho
+contínuo. Pausas futuras não são adivinhadas. Durante uma pausa, mostra
+o tempo que falta e aguarda nova entrada. Ignora marcações previstas.
+Atualiza a leitura quando a página muda e a cada 15 segundos.
+Não atualiza os dados do servidor: se uma batida nova não aparecer no
+dashboard, atualize o próprio ifPonto. Use o relógio do computador correto.
+Usa o fuso America/Sao_Paulo. Não estima dias anteriores nem jornadas
+que atravessam a meia-noite. Uma alteração no layout pode exigir atualização.
+
+EXEMPLO
+Entrada 07:03, saída 14:33, retorno 15:33, carga 08:48: conclusão 16:51.
+Não usa o percentual arredondado do site para deduzir sua carga.
+Tolerâncias, abonos, banco de horas e regras do empregador não são aplicados.
+A previsão é auxiliar; o espelho oficial continua sendo a referência.
+
+PRIVACIDADE
+Funciona somente em https://stou.ifractal.com.br/temonservico/*.
+Não pede login, não lê senha, não registra ponto e não envia dados.
+Somente a carga configurada fica salva localmente na extensão.
+Sem bibliotecas, fontes remotas, rastreamento ou serviços externos.
+
+VALIDAÇÃO
+Seletores inspecionados no dashboard real em 10/11/2026.
+Cálculo testado automaticamente com trabalho, pausas, conclusão,
+dados inválidos e múltiplos intervalos. Não instalada no navegador do usuário.
+
+DESINSTALAR
+Em chrome://extensions, clique em Remover na extensão Jornada 100%.
+
+Referências técnicas:
+https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts
+https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world
+
+ATUALIZAÇÃO 1.0.1
+Corrige a leitura das marcações com indicador e (exemplo: 07:03e).
+Para atualizar, substitua os arquivos da pasta instalada, clique no botão
+Recarregar da extensão em chrome://extensions e recarregue o ifPonto.
+
+ATUALIZAÇÃO 1.0.2
+Move Jornada 100% para o espaço de Comunicação. Layout ajustado para
+a coluna estreita, com quebra de texto e sem duplicar o cartão no Ponto do dia.

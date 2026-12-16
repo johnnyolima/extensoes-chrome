@@ -1,0 +1,19 @@
+#baixar-yt-botao {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 999999;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 24px;
+  background: #e62117;
+  color: #fff;
+  font: 600 15px/1 Roboto, Arial, sans-serif;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+#baixar-yt-botao:hover {
+  background: #c41a12;
+  transform: scale(1.06);
+}

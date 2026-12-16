@@ -1,0 +1,14 @@
+# Lista branca: só entram no repositório as extensões abaixo.
+# Todo o resto desta pasta (outros projetos, sessões, node_modules) fica de fora.
+/*
+!/.gitignore
+!/README.md
+!/BaixarYouTube/
+!/meu-baixador/
+!/destacar-termos/
+!/jornada-100/
+
+# Arquivos de sistema do Windows / OneDrive
+desktop.ini
+Thumbs.db
+node_modules/

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Meu Baixador de Imagens</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <button id="refresh" class="icon-btn" title="Procurar de novo">⟳</button>
+    <span id="count">Procurando…</span>
+    <button id="selectAll" class="btn">Selecionar tudo</button>
+    <span class="spacer"></span>
+    <button id="copyUrls" class="icon-btn" title="Copiar URLs das selecionadas">⧉</button>
+    <button id="download" class="btn primary" disabled>Baixar (0)</button>
+    <button id="settingsBtn" class="icon-btn" title="Configurações">⚙</button>
+  </header>
+
+  <nav class="filters">
+    <div class="dd" id="ddSize">
+      <button class="dd-btn">Tamanho ▾</button>
+      <div class="dd-menu">
+        <label>Largura mín. <input type="number" min="0" id="minW" placeholder="0"> px</label>
+        <label>Altura mín. <input type="number" min="0" id="minH" placeholder="0"> px</label>
+        <label>Largura máx. <input type="number" min="0" id="maxW" placeholder="∞"> px</label>
+        <label>Altura máx. <input type="number" min="0" id="maxH" placeholder="∞"> px</label>
+        <button class="link" id="clearSize">Limpar</button>
+      </div>
+    </div>
+
+    <div class="dd" id="ddType">
+      <button class="dd-btn">Tipo ▾</button>
+      <div class="dd-menu" id="typeList"></div>
+    </div>
+
+    <div class="dd" id="ddLayout">
+      <button class="dd-btn">Formato ▾</button>
+      <div class="dd-menu">
+        <label><input type="radio" name="layout" value="all" checked> Todos</label>
+        <label><input type="radio" name="layout" value="square"> Quadrado</label>
+        <label><input type="radio" name="layout" value="wide"> Horizontal</label>
+        <label><input type="radio" name="layout" value="tall"> Vertical</label>
+      </div>
+    </div>
+
+    <div class="dd" id="ddUrl">
+      <button class="dd-btn">URL ▾</button>
+      <div class="dd-menu">
+        <input type="text" id="urlFilter" placeholder="Texto que a URL contém">
+        <label><input type="checkbox" id="urlRegex"> Usar expressão regular</label>
+      </div>
+    </div>
+
+    <span class="spacer"></span>
+
+    <div class="dd right" id="ddSort">
+      <button class="dd-btn icon" title="Ordenar">⇅</button>
+      <div class="dd-menu" id="sortList"></div>
+    </div>
+  </nav>
+
+  <section id="settings" hidden>
+    <h3>Configurações</h3>
+    <label>Pasta dentro de Downloads <input type="text" id="setFolder" placeholder="(nenhuma)"></label>
+    <label><input type="checkbox" id="setSaveAs"> Perguntar onde salvar (ao baixar uma imagem só)</label>
+    <label>Colunas
+      <select id="setColumns"><option>2</option><option>3</option><option>4</option></select>
+    </label>
+    <label><input type="checkbox" id="setShowUrl"> Mostrar a URL nos cartões</label>
+    <label><input type="checkbox" id="setHideBroken"> Esconder imagens que não carregam</label>
+  </section>
+
+  <main id="grid"></main>
+  <p id="empty" hidden></p>
+  <div id="toast" hidden></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

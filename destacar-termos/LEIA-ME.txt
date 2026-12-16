@@ -1,0 +1,95 @@
+DESTACAR TERMOS — JOHNNY | versão 1.3.0
+
+INSTALAR NO GOOGLE CHROME (COMPUTADOR)
+1. Extraia o ZIP para uma pasta permanente, por exemplo Documentos\DestacarTermos.
+2. Digite chrome://extensions na barra de endereço.
+3. Ative Modo do desenvolvedor no canto superior direito.
+4. Clique em Carregar sem compactação.
+5. Selecione a pasta destacar-termos que contém manifest.json.
+6. Clique no ícone de quebra-cabeça do Chrome e fixe Destacar Termos — Johnny.
+
+COMO USAR
+Abra o site em que deseja pesquisar e clique no ícone da extensão.
+Uma caixa aparece no canto superior direito, sobre a página.
+Cole palavras, códigos ou frases completas, um por linha, sem aspas nem vírgulas.
+Clique em Destacar todos (ou Ctrl+Enter). Use as setas para navegar.
+Alt+Shift+F abre a caixa; você pode alterar esse atalho em chrome://extensions/shortcuts.
+O atalho nativo Ctrl+G não é substituído.
+Esc ou X fecha a caixa mantendo os destaques. Limpar apaga a busca e os destaques.
+Após recarregar ou abrir outra página, clique na extensão e em Destacar todos novamente.
+A última lista fica salva apenas localmente no navegador; nada é enviado a servidores.
+
+EXEMPLO (um termo por linha)
+Preventiva de bombas centrífugas horizontais monobloco (conjunto 1) - Bomba de água de reuso
+Preventiva de bombas centrífugas horizontais monobloco (conjunto 1) - Bomba de efluente
+
+FUNCIONAMENTO
+- Ignora maiúsculas/minúsculas por padrão; há opção para diferenciá-las.
+- Acentos e espaços fazem parte da busca. Não usa expressões regulares.
+- Termos repetidos são ignorados. Em sobreposição, prevalece o termo mais longo.
+- Usa seis cores, repetidas quando há mais de seis termos.
+- Atualiza os resultados quando o site insere ou altera textos.
+- Limite de 20 mil resultados por busca.
+- Não remove marcações originais nem substitui elementos do site.
+
+LIMITAÇÕES
+Busca texto carregado no documento principal, inclusive frases divididas por elementos inline.
+Não pesquisa imagens, PDFs, campos de formulário, áreas editáveis, iframes ou Shadow DOM.
+Não abre páginas de tabelas paginadas automaticamente: navegue nelas para pesquisar o conteúdo carregado.
+Páginas internas (chrome://), Chrome Web Store e outras páginas protegidas não permitem a execução.
+Nesses casos, o ícone mostra !. Use uma página comum de site.
+Para arquivos HTML locais, ative Permitir acesso a URLs de arquivo nos detalhes da extensão.
+Se o atalho estiver ocupado, escolha outro em chrome://extensions/shortcuts.
+Use uma versão atualizada do Chrome. A extensão utiliza a API de destaques CSS.
+
+VALIDAÇÃO DESTA ENTREGA
+JavaScript e manifest.json passaram pela validação de sintaxe e estrutura.
+A execução visual no Chromium não pôde ser concluída devido a uma restrição do ambiente de testes.
+O arquivo teste.html permite conferir a busca no seu navegador após habilitar acesso a arquivos.
+
+NOVIDADE 1.1 — SELECIONAR CHECKBOXES
+Abaixo de Diferenciar maiúsculas há a opção Selecionar checkboxes.
+Ao ativá-la, a busca é aplicada e as caixas das linhas encontradas são marcadas.
+Novas buscas feitas por Destacar todos também atualizam essas seleções.
+As caixas já selecionadas antes da extensão são preservadas.
+Desativar a opção ou clicar em Limpar desfaz somente as seleções da extensão.
+Fechar a caixa mantém as seleções. A opção começa desativada em cada nova página.
+Mudanças automáticas no conteúdo atualizam só os destaques: clique em Destacar todos
+para selecionar também as linhas novas. A seleção se limita à página carregada.
+Compatível com a estrutura inspecionada dos formulários do WTool, tabelas e listas
+com uma caixa por linha. Linhas ambíguas são ignoradas. Não clica em Selecionar todos,
+nem executa ações de editar, inativar, excluir ou salvar.
+
+ATUALIZAR
+Extraia o ZIP e substitua os arquivos da pasta da extensão já instalada.
+Em chrome://extensions, clique em Recarregar na extensão Destacar Termos — Johnny.
+Recarregue também a página do site e abra novamente a extensão.
+
+NOVIDADE 1.2 — SELEÇÃO EM LISTAS DE MODAIS
+Nova opção: Selecionar itens da lista (✓), separada de Selecionar checkboxes.
+Abra a lista múltipla, cole os termos e ative a opção ou clique em Destacar todos.
+Suporta listas Bootstrap Select, como a lista Formulários que Avalia do WTool.
+Itens anteriormente selecionados são preservados. Desativar a opção ou Limpar
+remove apenas as seleções adicionadas pela extensão. Fechar mantém a seleção.
+Não salva o formulário: revise os itens e use o botão Salvar do próprio site.
+Campos de seleção única são ignorados.
+A seleção acontece em lote, com uma atualização por campo.
+Com modal aberto, a busca fica restrita ao modal. Áreas ocultas são descartadas
+antes de percorrer seus textos. Atualizações externas ao modal são ignoradas.
+Os destaques se atualizam automaticamente; a seleção só ocorre ao ativar a opção
+ou clicar em Destacar todos. Se você alterar manualmente uma seleção feita pela
+extensão, use o próprio site para conferir o estado final antes de salvar.
+Validação 1.2: estrutura real do modal inspecionada em leitura; testes locais da
+lógica de seleção em lote e preservação. Sem teste de gravação no WTool.
+
+CORREÇÕES 1.3
+- Caixa arrastável pelo título; permanece dentro dos limites da janela.
+- Eventos de foco e cliques da caixa isolados dos controles de modal do Bootstrap,
+  permitindo digitar/colar com o modal aberto e evitando fechar a lista ao clicar.
+- Memoriza a última lista múltipla aberta dentro do mesmo modal. Se ela fechar ao
+  clicar no painel, usa esse campo para selecionar os termos, sem alterar outros.
+- Sincroniza os indicadores de seleção (✓) com as opções do campo nativo.
+- Destacar todos não rola automaticamente a página; as setas continuam navegando.
+Abra a lista desejada pelo menos uma vez, cole os termos e clique em Destacar todos
+com Selecionar itens da lista (✓) ativado. Confira as seleções antes de salvar.
+Após atualizar os arquivos, recarregue a extensão e o site. O título deve exibir 1.3.

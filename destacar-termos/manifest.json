@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Destacar Termos — Johnny",
+  "version": "1.7.0",
+  "minimum_chrome_version": "105",
+  "description": "Busque vários termos de uma vez, um por linha, e navegue pelos destaques na página.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Abrir busca de múltiplos termos"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+F"
+      },
+      "description": "Abrir busca de múltiplos termos"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
