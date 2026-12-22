@@ -1,8 +1,14 @@
-#baixar-yt-botao {
+#baixar-yt-caixa {
   position: fixed;
   right: 24px;
   bottom: 24px;
   z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+#baixar-yt-caixa button {
   padding: 12px 20px;
   border: none;
   border-radius: 24px;
@@ -13,7 +19,7 @@
   cursor: pointer;
   transition: transform 0.15s, background 0.15s;
 }
-#baixar-yt-botao:hover {
+#baixar-yt-caixa button:hover {
   background: #c41a12;
   transform: scale(1.06);
 }
